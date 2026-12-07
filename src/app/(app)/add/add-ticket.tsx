@@ -41,15 +41,25 @@ export function AddTicket() {
       const found = (
         f.type === "stay"
           ? [f.title && f.title !== "Hotel stay" ? "hotel" : null, f.departureAt && f.arrivalAt ? "check-in and check-out" : f.departureAt ? "check-in date" : null, f.bookingRef ? "confirmation no." : null, f.roomType ? "room" : null]
-          : [result.barcodes.length ? `${result.barcodes[0].format.toUpperCase()} code` : null, f.departureAt ? "date" : null, f.bookingRef ? "booking ref" : null]
+          : [
+              result.barcodes.length ? `${result.barcodes[0].format.toUpperCase()} code` : null,
+              f.type === "flight" && f.reference ? "flight number" : null,
+              f.departureAt ? "date" : null,
+              f.bookingRef ? "booking ref" : null,
+              f.passengerName ? "passenger" : null,
+            ]
       ).filter(Boolean);
+      // A flight document without a boarding-pass barcode is an e-ticket / booking: saved as "Check-in pending".
+      const eTicket = f.type === "flight" && !(f.barcodeData && isBcbp(f.barcodeData));
       setStep({
         kind: "review",
         draft: result.fields,
         file,
         preview: result.preview,
         match: matchFor(result.fields),
-        summary: found.length ? `Found ${found.join(", ")}. Check the details below.` : "Couldn't read much from this file. Fill in the details below.",
+        summary: found.length
+          ? `Found ${found.join(", ")}.${eTicket ? " Saved as an e-ticket with check-in pending; add the boarding pass after you check in." : ""} Check the details below.`
+          : "Couldn't read much from this file. Fill in the details below.",
       });
     } catch (e) {
       console.error(e);

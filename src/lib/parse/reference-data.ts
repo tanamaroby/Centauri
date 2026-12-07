@@ -27,5 +27,9 @@ export const AIRPORTS: Record<string, string> = {
   SEA: "Seattle", SGN: "Ho Chi Minh City", SIN: "Singapore", SUB: "Surabaya", SYD: "Sydney",
   TPE: "Taipei", UPG: "Makassar", YIA: "Yogyakarta", YVR: "Vancouver", YYZ: "Toronto", ZRH: "Zurich",
   BTH: "Batam", TNJ: "Tanjung Pinang", LBJ: "Labuan Bajo", PER: "Perth", AKL: "Auckland", CEB: "Cebu",
+  PKU: "Pekanbaru", PDG: "Padang", PLM: "Palembang", BDO: "Bandung", SRG: "Semarang", SOC: "Solo",
+  BDJ: "Banjarmasin", PNK: "Pontianak", MDC: "Manado", AMQ: "Ambon", DJJ: "Jayapura", KOE: "Kupang",
+  TKG: "Bandar Lampung", DJB: "Jambi", BKS: "Bengkulu", PGK: "Pangkal Pinang", TJQ: "Belitung",
+  BTJ: "Banda Aceh", MLG: "Malang", BWX: "Banyuwangi",
   MLE: "Malé", CMB: "Colombo", KTM: "Kathmandu", OKA: "Okinawa", NGO: "Nagoya", GMP: "Seoul Gimpo",
 };
